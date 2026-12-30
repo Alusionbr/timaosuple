@@ -10,7 +10,10 @@ A loja de demonstração tem início, catálogo com filtros e busca, página de 
 
 O catálogo usa uma cópia dos dados públicos da vitrine atual da loja (preços e fotos de 30/12/2026), com nomes padronizados. O painel de demonstração mostra as telas do sistema da loja (hoje, vender no balcão, pedidos, produtos, estoque com validade, caixa, vitrine, números e ajustes) com vendas, clientes e estoque inventados. O sistema de verdade fica na branch sistema-da-loja.
 
+Quem for continuar o trabalho começa por [CONTINUIDADE.md](CONTINUIDADE.md).
+
 ## Estrutura
+- `CONTINUIDADE.md`: o que existe, como testar, regras e o que falta.
 - `index.html`: página da prévia.
 - `painel/`: painel de demonstração (`demo.js` responde com os dados de exemplo de `dados-demo.js`).
 - `loja/`: loja de demonstração (`index.html`, `estilo.css`, `app.js`, `dados.js`, `logo.svg`, `capacete.svg`).
