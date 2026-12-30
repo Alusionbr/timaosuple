@@ -23,7 +23,7 @@ export async function api(caminho, corpo) {
   }
   if (['/entrar', '/sair', '/primeiro-acesso'].includes(caminho)) return { ok: true };
   if (caminho === '/copia') throw erro('Na demonstração não há cópia de segurança para baixar.');
-  avisar();
+  if (caminho !== '/balcao/sincronizar') avisar();
   if (caminho === '/vendas') {
     const total = (corpo.itens || []).reduce((t, x) => t + x.qtd * x.preco, 0) - (corpo.desconto || 0);
     return { id: 0, numero: ++numero, total, troco: corpo.recebido ? Math.max(0, corpo.recebido - total) : 0 };

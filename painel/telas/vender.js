@@ -22,7 +22,7 @@ export async function tela(el) {
   const busca = $('#busca', el), res = $('#resultados', el);
   const listar = () => {
     const achados = balcao.buscar(busca.value);
-    por(res, achados.map((x) => h`<button type="button" class="resultado" data-id="${x.id}"><span class="cresce">${x.nome}<br><small class="${x.disponivel > 0 ? 'fraco' : 'ruim'}">${x.disponivel > 0 ? x.disponivel + ' em estoque' : 'Sem estoque no sistema'}${x.codigo ? ' · ' + x.codigo : ''}</small></span><span class="preco">${reais(x.preco)}</span></button>`));
+    por(res, h`${achados.map((x) => h`<button type="button" class="resultado" data-id="${x.id}"><span class="cresce">${x.nome}<br><small class="${x.disponivel > 0 ? 'fraco' : 'ruim'}">${x.disponivel > 0 ? x.disponivel + ' em estoque' : 'Sem estoque no sistema'}${x.codigo ? ' · ' + x.codigo : ''}</small></span><span class="preco">${reais(x.preco)}</span></button>`)}`);
   };
   busca.addEventListener('input', listar);
   // O leitor de código de barras digita e aperta Enter: entra direto no carrinho.
