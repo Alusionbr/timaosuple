@@ -14,6 +14,7 @@ const sac = new Map();
 const st = { cat: '', marcas: new Set(), faixa: '', ordem: 'vendidos', q: '', passo: 1, receber: 'retirar', bairro: 'Campo Grande', pagar: 'pix', tab: { itens: new Map(), tela: 'loja' } };
 try { for (const [id, q] of JSON.parse(localStorage.getItem('timao-proto-sacola') || '[]')) if (BY.has(id)) sac.set(id, q); } catch {}
 try { const d = localStorage.getItem('timao-proto-dir'); if (d) document.body.dataset.dir = d; } catch {}
+const qd = new URLSearchParams(location.search).get('dir'); if (qd === 'a' || qd === 'b') document.body.dataset.dir = qd;
 
 const foto = (p, cls = '') => p.f ? `<img class="${cls}" src="../catalogo/fotos/${esc(p.f)}" alt="${esc(p.n)}" loading="lazy">` : '<span class="sem-foto">Foto a enviar</span>';
 const pix = (v) => v * (1 - PIX);

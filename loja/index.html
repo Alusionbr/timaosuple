@@ -1,44 +1,52 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="Explore o catálogo da Timão Suplementos em Campo Grande, Rio de Janeiro.">
- <title>Timão Suplementos | Loja de suplementos</title>
- <link rel="stylesheet" href="estilo.css">
- <script src="produtos.js" defer></script>
- <script src="loja.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timão Suplementos | Protótipo da loja</title>
+<meta name="description" content="Protótipo navegável da loja virtual da Timão Suplementos, em Campo Grande, Rio de Janeiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
 </head>
-<body>
- <div class="top">CAMPO GRANDE · RIO DE JANEIRO</div>
- <header><div class="wrap header-row">
-  <a class="brand" href="./index.html" aria-label="Timão Suplementos, início"><img src="../catalogo/logo.jpg" alt="Timão Suplementos" width="115" height="115"></a>
-  <form id="busca" role="search"><label class="sr" for="query">Buscar produtos</label><input id="query" type="search" placeholder="O que você está buscando?" autocomplete="off"><button aria-label="Buscar" type="submit"><span class="search-icon" aria-hidden="true"></span></button></form>
-  <button id="abrir-sacola" class="cart" type="button">Sacola <span id="quantidade">0</span></button>
- </div></header>
- <main>
-  <section class="hero wrap">
-   <div class="hero-text">
-    <p class="eyebrow">TIMÃO SUPLEMENTOS</p>
-    <h1>Seu treino.<br><em>Seus resultados.</em></h1>
-    <p>Creatinas, proteínas e pré-treinos para cada etapa da sua rotina.</p>
-    <a class="cta" href="#catalogo">Explorar catálogo</a>
-   </div>
-   <button class="hero-art" id="produto-hero" type="button" aria-label="Ver Creatina 100% Creapure Dux">
-    <span class="hero-type" aria-hidden="true">CREATINA</span>
-    <img src="../catalogo/fotos/24675254.jpg" alt="" width="500" height="500">
-    <span class="hero-name">CREAPURE® <span>DUX · 300 g</span></span>
-   </button>
-  </section>
-  <section class="wrap catalog" id="catalogo" aria-labelledby="titulo-catalogo">
-   <div class="section-heading"><h2 id="titulo-catalogo">Escolha seu suplemento</h2><span id="resultado" role="status"></span></div>
-   <div id="categorias" class="filters" aria-label="Categorias"></div>
-   <div id="produtos" class="grid"></div>
-   <button id="mais" class="secondary more" type="button" hidden>Ver mais produtos</button>
-  </section>
- </main>
- <footer><div class="wrap"><strong>Timão Suplementos</strong><span>Campo Grande, Rio de Janeiro</span></div></footer>
- <dialog id="painel" aria-labelledby="painel-titulo"><div class="dialog-head"><h2 id="painel-titulo"></h2><button id="fechar" aria-label="Fechar" type="button">×</button></div><div id="painel-conteudo"></div></dialog>
- <div id="aviso" role="status" aria-live="polite"></div>
+<body data-dir="a">
+<div class="proto"><div class="wrap">
+ <b>Protótipo</b>
+ <button type="button" data-dir="a" aria-pressed="true">Direção A · Arena</button>
+ <button type="button" data-dir="b" aria-pressed="false">Direção B · Vitrine clara</button>
+ <span>Telas:</span>
+ <a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#p-24675254">Produto</a><a href="#finalizar">Finalizar compra</a> <span>Preços do catálogo atual; descontos, parcelas e fretes são exemplos.</span>
+</div></div>
+
+<header class="top"><div class="wrap hrow">
+ <a class="logo" href="#inicio" aria-label="Timão Suplementos, início"><img src="logo.svg" alt="Timão Suplementos" width="94" height="44"></a>
+ <form class="busca" id="busca" role="search"><label class="sr" for="q" hidden>Buscar</label><input id="q" type="search" placeholder="Busque creatina, whey, pré-treino…" autocomplete="off"><button type="submit">Buscar</button></form>
+ <div class="hact"><button class="btn-sac" id="abrir" type="button" aria-label="Abrir sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Sacola <i id="qtd">0</i></button></div>
+</div></header>
+<nav class="cats" aria-label="Categorias"><div class="wrap" id="navcats"></div></nav>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><img src="logo.svg" alt="Timão Suplementos" width="130" height="61" style="height:56px;width:auto;margin-bottom:12px"><p>Não vendemos apenas suplementos. Ajudamos a construir resultados reais.</p><p>Campo Grande · Rio de Janeiro</p></div>
+  <div><h4>Comprar</h4><a href="#catalogo">Todos os produtos</a><a href="#catalogo">Mais vendidos</a><a href="#catalogo">Kits</a></div>
+  <div><h4>Ajuda</h4><a href="#inicio">Entrega e retirada</a><a href="#inicio">Trocas e devoluções</a><a href="#inicio">Fale no WhatsApp</a></div>
+  <div><h4>Pagamento</h4><p>Pix com confirmação na hora e cartão de crédito pelo Mercado Pago.</p></div>
+ </div>
+ <div class="fim">Timão Suplementos · CNPJ e endereço a preencher · Política de privacidade · Termos de uso</div>
+</div></footer>
+
+<div class="drawer" id="sacola" aria-hidden="true"><div class="fundo" data-fechar></div>
+ <div class="pn" role="dialog" aria-label="Sua sacola">
+  <header><h3 class="cond" style="font-size:28px">Sua sacola</h3><button type="button" data-fechar aria-label="Fechar">×</button></header>
+  <div class="its" id="its"></div>
+  <footer id="sacrod"></footer>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="dados.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
