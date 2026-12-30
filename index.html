@@ -25,6 +25,7 @@
   .helm .b{background:linear-gradient(160deg,#3a2c07,#120f08 60%,#0a0908)}
   .helm .r{background:linear-gradient(115deg,transparent 40%,rgba(255,214,80,.95) 47%,#fff6c9 50%,rgba(255,214,80,.9) 53%,transparent 62%);background-size:260% 100%;animation:br 5.5s ease-in-out infinite}
   @keyframes br{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+  .cta.leve{background:transparent;color:var(--y);border:1px solid var(--y);margin-left:8px}
   .cta{display:inline-flex;align-items:center;min-height:50px;background:var(--y);color:#111;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:800;font-size:18px}
   section{padding-block:clamp(36px,5vw,64px);border-top:1px solid #232220}
   .dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
@@ -52,7 +53,7 @@
  <header><div class="wrap"><img src="marca/timao-logo.svg" alt="Timão Suplementos" width="94" height="44"><span>Prévia da nova loja</span></div></header>
  <main>
   <div class="hero"><div class="wrap">
-   <div><h1>A nova loja<span>da Timão</span></h1><p>Compra rápida no celular, Pix na hora, retirada na loja e entrega em Campo Grande. Navegue pela prévia e escolha a direção visual.</p><a class="cta" href="loja/">Abrir a loja</a></div>
+   <div><h1>A nova loja<span>da Timão</span></h1><p>Compra rápida no celular, Pix na hora, retirada na loja e entrega em Campo Grande. Navegue pela prévia e escolha a direção visual.</p><a class="cta" href="loja/">Abrir a loja</a> <a class="cta leve" href="painel/">Ver o painel da loja</a></div>
    <div class="helm" aria-hidden="true"><i class="b"></i><i class="r"></i></div>
   </div></div>
 
@@ -71,12 +72,27 @@
    <h2 id="loja" style="font-size:clamp(32px,4vw,46px)">O que a loja vai ter</h2>
    <div class="list">
     <div><h3>Compra sem cadastro</h3><p>Dados, forma de receber e pagamento em três passos.</p></div>
-    <div><h3>Pix e cartão</h3><p>Pix com confirmação automática e cartão com parcelamento, pelo Mercado Pago.</p></div>
+    <div><h3>Pix e cartão</h3><p>Pix com confirmação automática e cartão com parcelamento, pelo PagBank da loja.</p></div>
     <div><h3>Retirada e entrega</h3><p>Retirada na loja e entrega local com taxa por bairro.</p></div>
     <div><h3>Painel da loja</h3><p>Produtos, fotos, preços, promoções, estoque e pedidos, sem depender do programador.</p></div>
     <div><h3>Clientes e relatórios</h3><p>Cadastro automático de quem compra, histórico, vendas e produtos mais vendidos.</p></div>
     <div><h3>Produto com link próprio</h3><p>Cada produto aparece no Google e pode ser enviado pelo WhatsApp.</p></div>
    </div>
+  </div></section>
+
+  <section aria-labelledby="painel"><div class="wrap">
+   <h2 id="painel" style="font-size:clamp(32px,4vw,46px)">O painel da loja</h2>
+   <p style="color:#c9c6bc;max-width:720px">Um sistema só para o balcão da loja física e para o site: o que se vende de um lado sai do estoque do outro na hora. Funciona no computador do caixa e no celular, e o balcão continua vendendo se a internet cair.</p>
+   <div class="list">
+    <div><h3>Hoje</h3><p>Vendas do dia, pedidos para separar, estoque acabando e produtos perto de vencer.</p></div>
+    <div><h3>Vender no balcão</h3><p>Leitor de código de barras ou busca pelo nome, troco, Pix na tela e maquininha.</p></div>
+    <div><h3>Pedidos do site</h3><p>Do pagamento à entrega, com a mensagem de WhatsApp pronta para enviar.</p></div>
+    <div><h3>Estoque com validade</h3><p>Entrada por lote, contagem da prateleira e o lote que vence antes sai primeiro.</p></div>
+    <div><h3>Caixa do dia</h3><p>Abertura com troco, retiradas e fechamento com a diferença, por pessoa.</p></div>
+    <div><h3>Vitrine e números</h3><p>O começo do site, promoções, mais vendidos, lucro e produtos parados.</p></div>
+   </div>
+   <p style="margin-top:22px"><a class="cta" href="painel/">Abrir o painel de demonstração</a></p>
+   <p style="color:#8f8c84;font-size:14px">A demonstração usa vendas, clientes e estoque de exemplo. Nada do que for mudado fica salvo.</p>
   </div></section>
 
   <section aria-labelledby="marca"><div class="wrap media">
