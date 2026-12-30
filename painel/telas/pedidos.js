@@ -1,5 +1,5 @@
 // Pedidos do site e vendas do balcão, com o caminho de cada pedido até a entrega.
-import { h, por, api, reais, dataHora, acao, recado, janela, zap, campo } from '../comum.js';
+import { h, por, api, reais, dataHora, acao, recado, janela, zap, campo, escolha, marca } from '../comum.js';
 import { dono, mostrar, S } from '../painel.js';
 
 const PROXIMO = { pago: [['separado', 'Separado']], separado: [['enviado', 'Saiu para entrega'], ['retirado', 'Cliente retirou']], enviado: [['entregue', 'Entregue']] };
@@ -29,9 +29,11 @@ async function abrir(id) {
       ${v.itens.map((i) => h`<tr><td>${i.nome}</td><td class="n">${i.qtd}</td><td class="n">${reais(i.preco)}</td><td class="n">${i.devolvido || ''}</td></tr>`)}</tbody></table>
     <p class="linha"><span class="cresce fraco">Subtotal ${reais(v.subtotal)}${v.desconto ? ` · desconto ${reais(v.desconto)}` : ''}${v.frete ? ` · entrega ${reais(v.frete)}` : ''}</span><span class="total">${reais(v.total)}</span></p>
     ${v.obs ? h`<p class="fraco">${v.obs}</p>` : ''}
+    ${v.trocas?.map(x=>h`<p>Troca · ${dataHora(x.em)} · ${x.anterior} → ${x.novo} · ${x.motivo}</p>`)}
     ${v.devolucoes.length ? h`<h3>Devoluções</h3><ul class="lista">${v.devolucoes.map((x) => h`<li>${dataHora(x.em)} · ${reais(x.valor)} · ${x.motivo}</li>`)}</ul>` : ''}`,
     extra: h`${(PROXIMO[v.situacao] || []).map(([k, n]) => h`<button type="button" class="bt mini" data-sit="${k}">${n}</button>`)}
       ${site && v.situacao === 'aguardando' && dono() ? h`<button type="button" class="bt mini" data-confirmar>Pagamento conferido</button>` : ''}
+      ${dono() && v.pago_em && (!site || ['retirado','entregue'].includes(v.situacao)) && v.itens.some(i=>i.qtd>i.devolvido) ? h`<button type="button" class="bt mini leve" data-trocar>Trocar</button>` : ''}
       ${v.pago_em && v.situacao !== 'cancelado' ? h`<button type="button" class="bt mini leve" data-devolver>Devolver</button>` : ''}
       ${site && ['aguardando', 'pago', 'separado', 'expirado'].includes(v.situacao) && (dono() || !v.pago_em) ? h`<button type="button" class="bt mini perigo" data-sit="cancelado">Cancelar</button>` : ''}` });
   d.querySelectorAll('[data-sit]').forEach((b) => b.addEventListener('click', async () => {
@@ -42,15 +44,24 @@ async function abrir(id) {
     if (!confirm('Confirme só depois de ver o dinheiro na conta da loja. Continuar?')) return;
     try { const r = await api(`/vendas/${id}/confirmar`, {}); recado(r.falta ? 'Pago, mas faltou estoque. Confira a prateleira.' : 'Pagamento confirmado'); fechar(); mostrar(); } catch (e) { recado(e.message, true); }
   });
+  d.querySelector('[data-trocar]')?.addEventListener('click',async ()=>{
+    const prods=await api('/produtos');
+    const opcoes=prods.filter(p=>p.ativo).flatMap(p=>p.variacoes.filter(i=>i.ativo && i.disponivel>0).map(i=>[i.id,p.nome+' '+i.nome+' · '+reais(i.preco)]));
+    fechar();
+    janela({titulo:'Trocar uma unidade',botao:'Registrar troca',corpo:h`<p>Escolha um produto de mesmo valor. Separe a unidade recebida e só dê entrada após conferir o lacre e a validade. Para valores diferentes, faça uma devolução e uma nova venda.</p>
+      ${escolha('item_id','Recebido do cliente',v.itens.filter(i=>i.qtd>i.devolvido).map(i=>[i.id,i.nome+' · '+reais(i.preco)]))}
+      ${escolha('variacao_id','Entregar ao cliente',[['','Escolha um produto'],...opcoes])}
+      ${campo('motivo','Motivo','',{req:true,max:180})}`,salvar:async dados=>{await api('/vendas/'+id+'/trocar',dados);recado('Troca registrada');mostrar();}});
+  });
   d.querySelector('[data-devolver]')?.addEventListener('click', () => { fechar(); devolver(v); });
 }
 
 function devolver(v) {
   const abertos = v.itens.filter((i) => i.qtd > i.devolvido);
-  janela({ titulo: `Devolver da venda nº ${v.numero}`, botao: 'Registrar devolução', corpo: h`<p class="fraco">O produto volta ao estoque. ${v.canal === 'site' ? 'Faça o reembolso pelo banco.' : 'Se foi em dinheiro, o valor sai do seu caixa.'}</p>
-    <div class="pilha">${abertos.map((i) => campo(`q${i.id}`, `${i.nome} (até ${i.qtd - i.devolvido})`, '0', { numero: true }))}${campo('motivo', 'Motivo', '', { max: 200, dica: 'Sabor errado, embalagem aberta…' })}</div>`,
+  janela({ titulo: `Devolver da venda nº ${v.numero}`, botao: 'Registrar devolução', corpo: h`<p class="fraco">Separe produtos abertos ou avariados. Só reponha itens lacrados e dentro da validade. ${v.canal === 'site' ? 'Faça o reembolso pelo banco.' : 'Se foi em dinheiro, o valor sai do seu caixa.'}</p>
+    <div class="pilha">${marca('repor','Devolver ao estoque de venda',false)}${abertos.map((i) => campo(`q${i.id}`, `${i.nome} (até ${i.qtd - i.devolvido})`, '0', { numero: true }))}${campo('motivo', 'Motivo', '', { max: 200, dica: 'Sabor errado, embalagem aberta…' })}</div>`,
     salvar: async (f) => {
       const itens = abertos.map((i) => ({ item_id: i.id, qtd: Number(f[`q${i.id}`]) || 0 })).filter((x) => x.qtd > 0);
-      const r = await api(`/vendas/${v.id}/devolver`, { itens, motivo: f.motivo }); recado(`Devolução de ${reais(r.valor)} registrada`); mostrar();
+      const r = await api(`/vendas/${v.id}/devolver`, { itens, motivo: f.motivo, repor:f.repor }); recado(`Devolução de ${reais(r.valor)} registrada`); mostrar();
     } });
 }

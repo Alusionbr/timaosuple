@@ -1,13 +1,39 @@
 // Estoque único da loja e do site: entrada com validade, contagem, perdas e avisos.
-import { h, por, api, br, dataHora, acao, recado, janela, campo, escolha, paraCentavos, $, zap } from '../comum.js';
+import { h, por, api, br, marca, reais, dataHora, acao, recado, janela, campo, escolha, paraCentavos, $, zap } from '../comum.js';
 import { dono, mostrar } from '../painel.js';
 
-const ABAS = [['tudo', 'Estoque'], ['alertas', 'Acabando e vencendo'], ['avise', 'Avise-me']];
-const MOTIVO = { compra: 'Entrada', venda: 'Venda no balcão', site: 'Venda no site', devolucao: 'Devolução', perda: 'Perda', vencido: 'Vencido', ajuste: 'Contagem', cancelado: 'Pedido cancelado' };
+const ABAS = [['tudo', 'Estoque'], ['alertas', 'Acabando e vencendo'], ['fornecedores','Fornecedores'], ['compras','Compras e lotes'], ['avise', 'Avise-me']];
+const MOTIVO = { troca:'Troca', compra: 'Entrada', venda: 'Venda no balcão', site: 'Venda no site', devolucao: 'Devolução', perda: 'Perda', vencido: 'Vencido', ajuste: 'Contagem', cancelado: 'Pedido cancelado' };
 
 export async function tela(el, [aba = 'tudo']) {
-  const abas = h`<nav class="abas">${ABAS.filter(([k]) => k !== 'avise' || dono()).map(([k, n]) => h`<a href="#/estoque/${k}" class="${k === aba ? 'ativo' : ''}">${n}</a>`)}</nav>`;
-  if (aba === 'alertas') {
+  const abas = h`<nav class="abas">${ABAS.filter(([k]) => ['tudo','alertas'].includes(k) || dono()).map(([k, n]) => h`<a href="#/estoque/${k}" class="${k === aba ? 'ativo' : ''}">${n}</a>`)}</nav>`;
+  if (aba === 'fornecedores' && dono()) {
+    const lista = await api('/fornecedores');
+    por(el,h`<div class="topo"><h1>Estoque</h1><button class="bt" data-a="fornecedor">Novo fornecedor</button></div>${abas}
+      <section class="folha"><p class="fraco">Cadastre quem fornece os produtos. Na entrada de mercadoria, selecione o fornecedor para consultar as compras por lote.</p>
+      <ul class="lista">${lista.map(x=>h`<li><span class="cresce"><b>${x.nome}</b> ${x.ativo?'':'· pausado'}<br>${[x.contato,x.telefone,x.email].filter(Boolean).join(' · ')}<br><small>${x.obs}</small></span><button class="bt leve mini" data-a="fornecedor" data-id="${x.id}">Editar</button></li>`)}</ul></section>`);
+    acao(el,{fornecedor: d=>{
+      const x = lista.find(i=>i.id===Number(d.id)) || {ativo:1};
+      janela({titulo:x.id?'Editar fornecedor':'Novo fornecedor',corpo:h`<div class="grade">
+        ${campo('nome','Fornecedor',x.nome||'',{req:true,max:100})}${campo('documento','CNPJ',x.documento||'',{max:20})}
+        ${campo('contato','Pessoa de contato',x.contato||'')}${campo('telefone','Telefone',x.telefone||'')}
+        ${campo('email','E-mail',x.email||'',{tipo:'email'})}${campo('obs','Condições e observações',x.obs||'',{max:300})}
+        ${marca('ativo','Disponível para novas compras',x.ativo)}</div>`,salvar:async dados=>{
+          await api(x.id?'/fornecedores/'+x.id:'/fornecedores',dados); mostrar();
+        }});
+    }});
+    return;
+  } else if (aba==='compras' && dono()) {
+    const lista = await api('/compras');
+    por(el,h`<div class="topo"><h1>Estoque</h1><button class="bt" data-a="entrada">Entrada de mercadoria</button></div>${abas}
+      <section class="folha"><h2>Últimas 500 entradas</h2><input id="filtro" placeholder="Buscar fornecedor, nota, produto ou lote"><div class="rolar" id="compras"></div></section>`);
+    function filtrar(q='') {
+      const itens=lista.filter(x=>[x.produto,x.variacao,x.fornecedor,x.nota,x.codigo_lote].join(' ').toLowerCase().includes(q.toLowerCase()));
+      por($('#compras',el),h`<table><thead><tr><th>Entrada</th><th>Produto</th><th>Fornecedor e nota</th><th>Lote</th><th>Validade</th><th>Restam / entrada</th><th>Custo total</th></tr></thead>
+      <tbody>${itens.map(x=>h`<tr><td>${dataHora(x.em)}</td><td>${x.produto} ${x.variacao}</td><td>${x.fornecedor||'—'} ${x.nota}</td><td>${x.codigo_lote||'—'}</td><td>${br(x.validade)||'—'}</td><td>${x.restante} / ${x.entrou}</td><td>${reais(x.entrou*x.custo)}</td></tr>`)}</tbody></table>`);
+    }
+    filtrar(); $('#filtro',el).oninput=e=>filtrar(e.target.value);
+  } else if (aba === 'alertas') {
     const a = await api('/estoque/alertas');
     por(el, h`<div class="topo"><h1>Estoque</h1></div>${abas}<div class="dupla">
       <section class="folha"><h2>Vence em até 60 dias</h2>${a.vencendo.length ? h`<ul class="lista">${a.vencendo.map((x) => h`<li><span class="cresce">${x.nome}</span><span class="selo ${x.vencido ? 'vermelho' : 'laranja'}">${br(x.validade)}</span><span>${x.qtd} un.</span>${dono() ? h`<button class="bt mini leve" data-a="baixa" data-id="${x.variacao_id}" data-nome="${x.nome}">Dar baixa</button>` : ''}</li>`)}</ul><p class="fraco pequeno">Dica: o que vence logo pode entrar em promoção na Vitrine.</p>` : h`<p class="vazio">Nada vencendo.</p>`}</section>
@@ -35,14 +61,15 @@ export async function tela(el, [aba = 'tudo']) {
 }
 
 async function entrada(vid, nome) {
+  const fornecedores = (await api('/fornecedores')).filter(x=>x.ativo);
   let opcoes = null;
   if (!vid) opcoes = (await api('/produtos')).filter((p) => !p.kit).flatMap((p) => p.variacoes.map((v) => [v.id, `${p.nome} ${v.nome}`.trim()]));
   janela({ titulo: nome ? `Entrada de ${nome}` : 'Entrada de mercadoria', botao: 'Dar entrada', corpo: h`<div class="grade">
     ${opcoes ? h`<label class="campo largo"><span>Produto</span><input list="prods" name="produto" placeholder="Digite para buscar" required><datalist id="prods">${opcoes.map(([id, n]) => h`<option value="${n}" data-id="${id}">`)}</datalist></label>` : ''}
-    ${campo('qtd', 'Quantidade', '', { numero: true, req: true })}${campo('validade', 'Validade do lote', '', { tipo: 'date' })}${campo('custo', 'Custo de cada (se mudou)', '', { dinheiro: true })}${campo('nota', 'Nota ou fornecedor', '', { max: 60 })}</div>`,
+    ${campo('qtd', 'Quantidade', '', { numero: true, req: true })}${campo('validade', 'Validade do lote', '', { tipo: 'date' })}${campo('custo', 'Custo de cada (se mudou)', '', { dinheiro: true })}${escolha('fornecedor_id','Fornecedor',[['','Sem fornecedor'],...fornecedores.map(x=>[x.id,x.nome])],'')}${campo('codigo_lote','Código do lote','',{max:40})}${campo('nota', 'Nota fiscal', '', { max: 60 })}</div>`,
     salvar: async (f) => {
       const id = vid ? Number(vid) : (opcoes.find(([, n]) => n === f.produto) || [])[0];
       if (!id) throw new Error('Escolha um produto da lista.');
-      await api('/estoque/entrada', { variacao_id: id, qtd: Number(f.qtd), validade: f.validade || null, custo: f.custo ? paraCentavos(f.custo) : null, nota: f.nota }); recado('Entrada registrada'); mostrar();
+      await api('/estoque/entrada', { variacao_id: id, qtd: Number(f.qtd), validade: f.validade || null, custo: f.custo ? paraCentavos(f.custo) : null, nota: f.nota, fornecedor_id:Number(f.fornecedor_id)||null, codigo_lote:f.codigo_lote }); recado('Entrada registrada'); mostrar();
     } });
 }

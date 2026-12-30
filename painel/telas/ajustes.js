@@ -18,7 +18,7 @@ export async function tela(el) {
     <div class="dupla">
       <section class="folha"><div class="linha"><h2 class="cresce">Bairros atendidos</h2><button class="bt mini" data-a="bairro">Novo bairro</button></div>
         <ul class="lista">${bairros.map((b) => h`<li><span class="cresce">${b.nome}${b.ativo ? '' : ' (pausado)'}</span><span>${reais(b.taxa)}</span><button class="bt mini leve" data-a="bairro" data-id="${b.id}">Editar</button></li>`)}</ul></section>
-      <section class="folha"><div class="linha"><h2 class="cresce">Equipe</h2><button class="bt mini" data-a="pessoa">Dar acesso</button></div>
+      <section class="folha"><div class="linha"><h2 class="cresce">Equipe</h2><button class="bt mini" data-a="pessoa">Criar vendedor</button></div><p class="fraco">Cada vendedor entra com seu e-mail e senha. Defina o desconto permitido. Para suspender o acesso, toque em Editar e desmarque Tem acesso.</p>
         <ul class="lista">${equipe.map((u) => h`<li><span class="cresce">${u.nome}<br><small class="fraco">${u.email} · ${u.papel === 'dono' ? 'dono' : `vendedor, desconto até ${u.desconto_max}%`}${u.ativo ? '' : ' · sem acesso'}</small></span>${u.papel !== 'dono' ? h`<button class="bt mini leve" data-a="pessoa" data-id="${u.id}">Editar</button>` : ''}</li>`)}</ul></section>
     </div>
     <section class="folha"><h2>Cópia de segurança</h2><p class="fraco">Baixa um arquivo com tudo: produtos, estoque, vendas, clientes e fotos. Guarde fora do computador da loja, toda semana.</p><button class="bt leve" data-a="copia">Baixar cópia completa</button></section>`);

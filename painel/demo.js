@@ -22,8 +22,20 @@ export async function api(caminho, corpo) {
     return copia(v);
   }
   if (['/entrar', '/sair', '/primeiro-acesso'].includes(caminho)) return { ok: true };
+  if (caminho === '/vitrine') return {demo:true};
   if (caminho === '/copia') throw erro('Na demonstração não há cópia de segurança para baixar.');
   if (caminho !== '/balcao/sincronizar') avisar();
+  // A lista muda apenas em memória, até a aba ser recarregada. Nunca retenha a senha.
+  const alteracao = caminho.match(/^\/(fornecedores|equipe)(?:\/(\d+))?$/);
+  if (alteracao) {
+    const lista = DADOS['/'+alteracao[1]];
+    const id = Number(alteracao[2]) || Math.max(0,...lista.map(x=>x.id))+1;
+    const item=lista.find(x=>x.id===id);
+    const {senha, ...dados} = corpo;
+    if(item) Object.assign(item,dados);
+    else lista.push({id,ativo:1,papel:'vendedor',...dados});
+    return {id};
+  }
   if (caminho === '/vendas') {
     const total = (corpo.itens || []).reduce((t, x) => t + x.qtd * x.preco, 0) - (corpo.desconto || 0);
     return { id: 0, numero: ++numero, total, troco: corpo.recebido ? Math.max(0, corpo.recebido - total) : 0 };

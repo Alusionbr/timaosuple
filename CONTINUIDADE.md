@@ -25,7 +25,11 @@ São as mesmas telas do sistema de verdade (Hoje, Vender, Pedidos, Produtos, Est
 - Os caminhos são relativos (`./logo.svg`, `../catalogo/fotos/`, `../loja/`) e não há o arquivo que guarda o painel no aparelho.
 - `index.html` mostra a faixa "Demonstração com dados de exemplo".
 
-Os dados de exemplo são inventados (loja, vendedor, clientes, telefones e e-mails de exemplo). Para gerar de novo, na branch `sistema-da-loja`, dentro de `sistema/`: `node scripts/demonstracao-painel.js`. Quando uma tela do sistema mudar, copie o arquivo da tela para `painel/telas/` e confira as três mudanças acima.
+Os dados de exemplo são inventados. Em **Vitrine**, edite o topo e confira as visualizações de celular e computador. Em **Ajustes → Equipe** há criação de vendedores. Em **Estoque** há fornecedores e compras por lote. Trocas de mesmo valor ficam nos detalhes da venda.
+
+A loja usa o mesmo código do sistema, com `data-demo` e `loja/catalogo.json` para simular o atendimento. A direção principal é Arena. A marca original continua em `logo.svg`. A arte de capa é separada. Favoritos e sacola ficam no navegador.
+
+Para atualizar a demonstração, na branch sistema-da-loja, dentro de sistema/, use `node scripts/demonstracao-painel.js` e `node scripts/previa.js`. Confira as alterações em loja/ e painel/ na raiz antes de transferir somente os arquivos públicos para main. Preserve os caminhos relativos, o aviso da demonstração e o isolamento do servidor.
 
 ### Sistema (`sistema/`, branch `sistema-da-loja`)
 
@@ -36,7 +40,7 @@ O guia completo está em `sistema/LEIA-ME.md`. Em resumo:
 - Pagamento online pelo PagBank, com Mercado Pago pronto como alternativa. A troca é só de configuração.
 - O balcão continua vendendo sem internet depois de entrar uma vez, com PIN no aparelho, e manda as vendas quando a conexão volta.
 - Node puro com `node:sqlite`, sem dependências. Roda no computador (`npm start`) e na Cloudflare (`nuvem/`).
-- 22 testes automáticos: `npm test`, dentro de `sistema/`.
+- 27 testes automáticos: `npm test`, dentro de `sistema/`.
 
 ## Como testar
 
@@ -50,14 +54,14 @@ O guia completo está em `sistema/LEIA-ME.md`. Em resumo:
 - Este repositório é público. Nunca coloque senha, chave, token ou dado de cliente em arquivo. Chaves só nas contas (Cloudflare, PagBank).
 - Tudo em português do Brasil.
 - Mensagem de WhatsApp nunca é enviada sozinha: o sistema prepara e a pessoa aperta enviar.
-- Publicar o sistema, juntar com a `main`, criar contas no nome da loja, ligar pagamento real e comprar domínio esperam o sim do José.
+- Publicar o sistema, juntar com a `main`, criar contas no nome da loja, ligar pagamento real e ativar o domínio esperam o sim do José.
 
 ## O que falta, nesta ordem
 
 1. Mostrar ao cliente a prévia da loja e o painel em demonstração, e trazer as respostas dele: direção visual, chave Pix, desconto no Pix, parcelas, bairros e taxas de entrega, horário de corte, quem pode dar desconto e se a loja emite nota fiscal.
 2. Contar o estoque real e importar pela planilha (modelo no `sistema/LEIA-ME.md`).
 3. Ligar o PagBank da loja em ambiente de testes e fazer uma compra de teste.
-4. Criar as contas no nome da loja (Cloudflare e domínio) e publicar o sistema.
+4. Vincular o domínio já adquirido, timaosuplementos.com.br, ao Worker da loja após aprovação e publicar o sistema.
 5. Usar uma semana em paralelo ao sistema atual da loja.
 
 Fora deste pacote: tablets nos pontos físicos, emissão de nota fiscal, programa de pontos, área do cliente e mensagens automáticas.
