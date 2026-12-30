@@ -42,9 +42,9 @@ function inicio() {
  <section class="hero"><div class="wrap hgrid">
   <div><h1>Seu treino.<span>Seus resultados.</span></h1>
    <p class="sub">Creatinas, proteínas e pré-treinos das melhores marcas, com Pix na hora e retirada em Campo Grande.</p>
-   <div class="ctas"><a class="b1" href="#catalogo">Ver produtos</a><a class="b2" href="#catalogo" data-cat="Creatina">Creatinas</a></div></div>
-  <div class="helm-stage"><div class="helm" aria-hidden="true"><div class="shape base"></div><div class="shape rim"></div></div>
-   <a class="hprod" href="#p-${h.id}">${foto(h)}<small>${esc(h.b)}</small><strong>${esc(h.n)}</strong><span class="pr">${R(h.p)}</span></a></div>
+   <div class="ctas"><a class="b1" href="#catalogo">Ver produtos</a><a class="b2" href="#catalogo" data-cat="Creatina">Creatinas</a></div>
+   <a class="hprod" href="#p-${h.id}">${foto(h)}<span><small>Destaque · ${esc(h.b)}</small><strong>${esc(h.n)}</strong><span class="pr">${R(h.p)}</span></span></a></div>
+  <div class="helm-stage"><div class="helm" aria-hidden="true"><div class="shape base"></div><div class="shape rim"></div></div></div>
  </div></section>
  <section class="vant"><div class="wrap">
   <div>${ico.pix}Pix com confirmação na hora</div><div>${ico.loja}Retire hoje na loja</div>

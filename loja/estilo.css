@@ -52,15 +52,15 @@ nav.cats a:hover,nav.cats a.on{color:var(--y);border-color:var(--y)}
 .b1:hover{background:#ffe27a}
 .b2{border-color:currentColor;background:transparent}
 .helm-stage{position:relative;height:min(62vh,520px)}
-.helm{position:absolute;inset:0 0 0 22%}
+.helm{position:absolute;inset:0}
 .helm .shape{position:absolute;inset:0;-webkit-mask:url(capacete.svg) center/contain no-repeat;mask:url(capacete.svg) center/contain no-repeat}
 [data-dir=a] .helm .base{background:linear-gradient(150deg,#ffd239 0%,#c8960c 22%,#5a430b 55%,#1c160b 85%)}
 [data-dir=a] .helm .rim{background:linear-gradient(115deg,transparent 30%,rgba(255,240,180,0) 42%,rgba(255,244,200,.85) 48%,#fff 50%,rgba(255,244,200,.8) 52%,transparent 58%);background-size:260% 100%;animation:brilho 5.5s ease-in-out infinite}
 [data-dir=b] .helm .base{background:#111}
 [data-dir=b] .helm .rim{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 49%,transparent 58%);background-size:260% 100%;animation:brilho 5.5s ease-in-out infinite}
 @keyframes brilho{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
-.hprod{position:absolute;left:0;bottom:2%;width:min(42%,220px);background:#fff;color:#111;border-radius:var(--r);padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.hprod img{aspect-ratio:1;object-fit:contain}
+.hprod{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;margin-top:22px;max-width:380px;background:#fff;color:#111;border-radius:var(--r);padding:10px 14px 10px 10px;box-shadow:0 20px 40px -22px rgba(0,0,0,.6)}
+.hprod img{aspect-ratio:1;object-fit:contain;width:76px}
 .hprod small{display:block;color:#6b6860;font-weight:600}
 .hprod strong{display:block;font-size:15px;line-height:1.2}
 .hprod .pr{font-family:"Barlow Condensed";font-weight:800;font-size:26px}
