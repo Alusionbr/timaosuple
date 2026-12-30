@@ -31,6 +31,10 @@ A loja usa o mesmo código do sistema, com `data-demo` e `loja/catalogo.json` pa
 
 Para atualizar a demonstração, na branch sistema-da-loja, dentro de sistema/, use `node scripts/demonstracao-painel.js` e `node scripts/previa.js`. Confira as alterações em loja/ e painel/ na raiz antes de transferir somente os arquivos públicos para main. Preserve os caminhos relativos, o aviso da demonstração e o isolamento do servidor.
 
+### Financeiro e entregas
+
+Acesse [Financeiro](https://alusionbr.github.io/timaosuple/painel/#/financeiro) para simular pagamentos, recebimentos e propostas de fornecedores. O histórico e os números da demonstração são fictícios. As alterações da demonstração não chegam ao servidor. Uber e 99 são retiradas contratadas pelo comprador. O envio usa tarifa fixa. Habilite essas opções em Ajustes após confirmar a operação com a loja.
+
 ### Sistema (`sistema/`, branch `sistema-da-loja`)
 
 O guia completo está em `sistema/LEIA-ME.md`. Em resumo:
@@ -40,7 +44,7 @@ O guia completo está em `sistema/LEIA-ME.md`. Em resumo:
 - Pagamento online pelo PagBank, com Mercado Pago pronto como alternativa. A troca é só de configuração.
 - O balcão continua vendendo sem internet depois de entrar uma vez, com PIN no aparelho, e manda as vendas quando a conexão volta.
 - Node puro com `node:sqlite`, sem dependências. Roda no computador (`npm start`) e na Cloudflare (`nuvem/`).
-- 27 testes automáticos: `npm test`, dentro de `sistema/`.
+- 31 testes automáticos: `npm test`, dentro de `sistema/`.
 
 ## Como testar
 

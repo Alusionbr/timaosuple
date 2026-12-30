@@ -8,11 +8,11 @@ const app = $('#app');
 
 const MENU = [
   ['hoje', 'Hoje', '◎'], ['vender', 'Vender', '＋'], ['pedidos', 'Pedidos', '⇣'], ['produtos', 'Produtos', '▦', 'dono'], ['estoque', 'Estoque', '▤'],
-  ['caixa', 'Caixa', '¤'], ['vitrine', 'Vitrine', '★', 'dono'], ['relatorios', 'Números', '↗', 'dono'], ['ajustes', 'Ajustes', '⚙'],
+  ['caixa', 'Caixa', '¤'], ['financeiro','Financeiro','R$', 'dono'], ['vitrine', 'Vitrine', '★', 'dono'], ['relatorios', 'Números', '↗', 'dono'], ['ajustes', 'Ajustes', '⚙'],
 ];
 const SEM_INTERNET = ['vender', 'caixa'];
 const telas = { hoje: () => import('./telas/hoje.js'), vender: () => import('./telas/vender.js'), pedidos: () => import('./telas/pedidos.js'), produtos: () => import('./telas/produtos.js'),
-  estoque: () => import('./telas/estoque.js'), caixa: () => import('./telas/caixa.js'), vitrine: () => import('./telas/vitrine.js'), relatorios: () => import('./telas/relatorios.js'), ajustes: () => import('./telas/ajustes.js') };
+  financeiro: () => import('./telas/financeiro.js'), estoque: () => import('./telas/estoque.js'), caixa: () => import('./telas/caixa.js'), vitrine: () => import('./telas/vitrine.js'), relatorios: () => import('./telas/relatorios.js'), ajustes: () => import('./telas/ajustes.js') };
 
 export const dono = () => S.eu?.papel === 'dono';
 export const ir = (t) => { if (location.hash === '#/' + t) mostrar(); else location.hash = '/' + t; };
@@ -26,6 +26,7 @@ function casca() {
     <div class="casca"><nav class="lado" aria-label="Menu"><img class="logo" src="./logo.svg" alt="Timão Suplementos">
       ${itens.map(([id, nome, ic]) => h`<a href="#/${id}" class="${id === atual ? 'ativo' : ''}" ${id === atual && 'aria-current=page'}><span aria-hidden="true">${ic}</span>${nome}</a>`)}
       <div class="rodape">${S.eu.nome}<br><a href="#" data-sair>Sair</a></div></nav><main id="tela"></main></div>`);
+  app.querySelector('.lado .ativo')?.scrollIntoView({inline:'nearest',block:'nearest'});
   app.querySelector('[data-sair]')?.addEventListener('click', (e) => { e.preventDefault(); sair(); });
   app.querySelector('[data-sinc]')?.addEventListener('click', () => sincronizar(true));
   return itens.some(([id]) => id === atual) ? atual : itens[0][0];

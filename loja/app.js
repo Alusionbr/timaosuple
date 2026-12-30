@@ -75,7 +75,7 @@ function inicio() {
    <div>${ico.moto}<span>${L.entrega ? 'Entrega local' : 'Loja física'}<small>Campo Grande, RJ</small></span></div>
    <div>${ico.loja}<span>${L.retirada ? 'Retire na loja' : 'Atendimento'}<small>${L.retirada ? 'Sem pagar frete' : 'Tire suas dúvidas'}</small></span></div>
    <div>${ico.pix}<span>${L.pix_desconto ? L.pix_desconto+'% de desconto' : 'Pagamento via Pix'}<small>À vista no Pix</small></span></div>
-   <div>${ico.cartao}<span>${L.parcelas>1 ? 'Até '+L.parcelas+'x no cartão' : 'Cartão de crédito'}<small>Via PagBank</small></span></div>
+   <div>${ico.cartao}<span>${L.parcelas>1 ? 'Até '+L.parcelas+'x no cartão' : 'Cartão de crédito'}<small>Pagamento online</small></span></div>
   </div></section>
   ${h ? `<a class="destaque wrap" href="#p-${h.id}">${foto(h,h.variacoes[0])}<b>Destaque</b><strong>${esc(h.nome)}</strong><span>${R(menor(h).preco)} →</span></a>` : ''}
   ${D.banners.length ? `<section class="sec"><div class="wrap banners">${D.banners.map((b) => `<div class="banner"><div><h2>${esc(b.titulo)}</h2>${b.frase ? `<p>${esc(b.frase)}</p>` : ''}</div>${b.botao ? `<a href="${esc(b.link || '#catalogo')}">${esc(b.botao)}</a>` : ''}</div>`).join('')}</div></section>` : ''}
@@ -132,7 +132,7 @@ function produto(id) {
   <div class="qbuy"><div class="qty"><button type="button" id="menos" aria-label="Diminuir">−</button><span id="qn">${qn}</span><button type="button" id="mais" aria-label="Aumentar">+</button></div>
    <button class="b1" type="button" id="comprar" data-id="${v.id}">Adicionar à sacola</button></div>`
    : `<p class="esgotado">Esgotado no momento</p><form class="avise" id="avise" data-id="${v.id}"><b>Avise-me quando chegar</b><input name="nome" placeholder="Seu nome" required><input name="telefone" inputmode="tel" placeholder="WhatsApp com DDD" required><button class="b1">Quero ser avisado</button></form>`}
-  ${D.loja.entrega && D.bairros.length ? `<div class="frete"><b>Receber em casa</b><span class="muted">${D.bairros.map((b) => `${esc(b.nome)} ${R(b.taxa)}`).join(' · ')}</span>${D.loja.frete_gratis ? `<span class="muted">Entrega grátis acima de ${R(D.loja.frete_gratis)}.</span>` : ''}</div>` : ''}
+  ${D.loja.entrega && D.bairros.length ? `<div class="frete"><b>Delivery próprio</b><span class="muted">${D.bairros.map((b) => `${esc(b.nome)} ${R(b.taxa)}`).join(' · ')}</span>${D.loja.frete_gratis ? `<span class="muted">Entrega grátis acima de ${R(D.loja.frete_gratis)}.</span>` : ''}</div>` : ''}
   <div class="tabs"><details open><summary>Descrição</summary>${p.descricao ? `<p>${esc(p.descricao).replace(/\n/g, '<br>')}</p>` : '<p class="muted">Fale com a loja para saber mais sobre este produto.</p>'}</details>
    ${p.modo_uso ? `<details><summary>Modo de uso</summary><p>${esc(p.modo_uso).replace(/\n/g, '<br>')}</p></details>` : ''}
    <details><summary>Informação nutricional</summary>${nutri}</details>
@@ -167,7 +167,7 @@ function desenharSacola() {
 function finalizar() {
   if (!sac.size) return `<section class="sec"><div class="wrap"><h1>Sua sacola está vazia</h1><p><a class="b1" href="#catalogo">Escolher produtos</a></p></div></section>`;
   const passos = ['Seus dados', 'Receber', 'Pagar'].map((n, i) => `<span class="${st.passo >= i + 1 ? 'on' : ''}"><b>${i + 1}</b>${n}</span>`).join('');
-  const d = st.dados, t = subtotal(), taxa = st.receber === 'entrega' ? ((D.loja.frete_gratis && t >= D.loja.frete_gratis) ? 0 : (D.bairros.find((b) => b.nome === st.bairro)?.taxa || 0)) : 0, desc = st.pagar === 'pix' ? t - pixDe(t) : 0;
+  const d = st.dados, t = subtotal(), taxa = st.receber==='envio'?D.loja.tarifa_envio:st.receber === 'entrega' ? ((D.loja.frete_gratis && t >= D.loja.frete_gratis) ? 0 : (D.bairros.find((b) => b.nome === st.bairro)?.taxa || 0)) : 0, desc = st.pagar === 'pix' ? t - pixDe(t) : 0;
   let corpo = '';
   if (st.passo === 1) corpo = `<form class="box" id="p1"><h3>Seus dados</h3><p class="muted">Sem cadastro: só o necessário para avisar sobre o pedido.</p>
   <div class="f"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" value="${esc(d.nome)}" required></div>
@@ -177,7 +177,11 @@ function finalizar() {
   <p class="aviso">Seus dados servem só para este pedido e para a loja falar com você sobre ele.</p><button class="b1">Continuar</button></form>`;
   if (st.passo === 2) corpo = `<form class="box" id="p2"><h3>Como quer receber?</h3><div class="ops">
   ${D.loja.retirada ? `<button type="button" class="op" data-receber="retirada" aria-pressed="${st.receber === 'retirada'}"><b>Retirar na loja</b><span class="muted">Grátis${D.loja.endereco ? ` · ${esc(D.loja.endereco)}` : ''}</span></button>` : ''}
-  ${D.loja.entrega && D.bairros.length ? `<button type="button" class="op" data-receber="entrega" aria-pressed="${st.receber === 'entrega'}"><b>Receber em casa</b><span class="muted">Campo Grande e região</span></button>` : ''}</div>
+  ${D.loja.entrega && D.bairros.length ? `<button type="button" class="op" data-receber="entrega" aria-pressed="${st.receber === 'entrega'}"><b>Delivery próprio</b><span class="muted">Campo Grande e região</span></button>` : ''}
+  ${D.loja.corrida?['uber','99'].map(k=>`<button type="button" class="op" data-receber="${k}" aria-pressed="${st.receber===k}"><b>Vou chamar ${k==='uber'?'Uber':'99'}</b><span class="muted">Corrida paga por mim no aplicativo</span></button>`).join(''):''}
+  ${D.loja.envio?`<button type="button" class="op" data-receber="envio" aria-pressed="${st.receber==='envio'}"><b>Envio</b><span class="muted">Frete fixo · ${R(D.loja.tarifa_envio)}</span></button>`:''}</div>
+  ${['uber','99'].includes(st.receber)?`<p>Aguarde a loja confirmar que o pedido está pronto antes de chamar a corrida. Informe o motorista à loja. Retirada em ${esc(D.loja.endereco)}.</p>`:''}
+  ${st.receber==='envio'?`<div class="f"><label for="cep">CEP</label><input id="cep" name="cep" value="${esc(d.cep)}" required pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000"></div><div class="f"><label for="end">Rua, número, complemento, bairro, cidade e UF</label><input id="end" name="endereco" value="${esc(d.endereco)}" minlength="10" required></div>`:''}
   ${st.receber === 'entrega' ? `<div class="f"><label for="bairro2">Bairro</label><select id="bairro2" name="bairro">${D.bairros.map((b) => `<option ${st.bairro === b.nome ? 'selected' : ''} value="${esc(b.nome)}">${esc(b.nome)} · ${R(b.taxa)}</option>`).join('')}</select></div>
   <div class="f"><label for="end">Rua, número e complemento</label><input id="end" name="endereco" autocomplete="street-address" value="${esc(d.endereco)}" required></div>` : `<p class="muted">${esc(D.loja.horario || '')}</p>`}
   <div class="ctas"><button class="b2" type="button" data-passo="1">Voltar</button><button class="b1">Ir para o pagamento</button></div></form>`;
@@ -188,7 +192,7 @@ function finalizar() {
   <p class="erro-campo" id="erro"></p>
   <div class="ctas"><button class="b2" type="button" data-passo="2">Voltar</button><button class="b1" type="button" id="confirmar">${demo ? 'Simular pedido' : 'Confirmar pedido'}</button></div></div>`;
   const resumo = `<aside class="box"><h3>Resumo</h3>${[...sac].filter(([vid]) => linha(vid)).map(([vid, q]) => { const { p, v } = linha(vid); return `<div class="lin"><span>${q}× ${esc(p.nome)}${v.nome ? ` · ${esc(v.nome)}` : ''}</span><b>${R(v.preco * q)}</b></div>`; }).join('')}
-  <div class="lin"><span>Entrega</span><b>${st.receber === 'retirada' ? 'Retirada grátis' : taxa ? R(taxa) : 'Grátis'}</b></div>
+  <div class="lin"><span>Entrega</span><b>${['uber','99'].includes(st.receber)?'Corrida por sua conta':st.receber === 'retirada' ? 'Retirada grátis' : taxa ? R(taxa) : 'Grátis'}</b></div>
   ${desc ? `<div class="lin"><span>Desconto no Pix</span><b>−${R(desc)}</b></div>` : ''}<div class="lin t"><span>Total</span><span>${R(t + taxa - desc)}</span></div></aside>`;
   return `<section class="sec"><div class="wrap"><h1 style="font-size:clamp(34px,4vw,48px);margin-bottom:16px">Finalizar compra</h1><div class="passos">${passos}</div><div class="ck">${corpo}${resumo}</div></div></section>`;
 }
@@ -200,7 +204,7 @@ async function confirmar(bt) {
   }
   bt.disabled = true; $('#erro').textContent = '';
   try {
-    const r = await api('/pedido', { itens: [...sac].map(([variacao_id, qtd]) => ({ variacao_id, qtd })), cliente: { nome: st.dados.nome, telefone: st.dados.telefone, email: st.dados.email }, entrega: st.receber, bairro: st.bairro, endereco: st.dados.endereco, pagar: st.pagar, site: st.dados.site });
+    const r = await api('/pedido', { itens: [...sac].map(([variacao_id, qtd]) => ({ variacao_id, qtd })), cliente: { nome: st.dados.nome, telefone: st.dados.telefone, email: st.dados.email }, entrega: st.receber, cep:st.receber==='envio'?st.dados.cep:undefined, bairro: st.bairro, endereco: ['entrega','envio'].includes(st.receber)?st.dados.endereco:undefined, pagar: st.pagar, site: st.dados.site });
     if (r.aviso) { aviso(r.aviso); }
     if (!r.token) throw new Error('Não deu certo. Tente de novo.');
     try { localStorage.setItem('timao-ultimo-pedido', JSON.stringify(r)); } catch {}
@@ -221,14 +225,14 @@ async function pedido(token) {
   const zap = D.loja.whatsapp ? `https://wa.me/55${D.loja.whatsapp}?text=${encodeURIComponent(`Oi! Fiz o pedido nº ${p.numero} no site.`)}` : '';
   return `<section class="sec"><div class="wrap"><div class="ck"><div class="box ${p.pago ? 'ok' : ''}">
    <h3>Pedido nº ${p.numero}</h3><p><span class="estado">${esc(p.rotulo)}</span></p>
-   ${p.pago ? `<p>Pagamento confirmado. ${p.entrega === 'entrega' ? 'Seu pedido vai ser separado e sai para entrega.' : 'Seu pedido vai ser separado para retirada na loja.'}</p>` : ''}
+   ${p.pago ? `<p>Pagamento confirmado. ${['envio','entrega'].includes(p.entrega) ? 'Seu pedido vai ser separado e sai para entrega.' : 'Seu pedido vai ser separado para retirada na loja.'}</p>` : ''}
    ${pixAqui ? `<div class="qrbox"><p>Pague ${R(p.total)} no Pix lendo o QR Code ou copiando o código.</p>${qrSvg(ult.pix)}<p class="copia" id="pixcod">${esc(ult.pix)}</p><button class="b2" type="button" data-copiar>Copiar código Pix</button>
      <p class="muted">Os produtos ficam reservados até ${p.expira ? new Date(p.expira).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '15 minutos'}. A loja confirma o pagamento e você vê aqui.</p></div>` : ''}
    ${!p.pago && p.situacao === 'aguardando' && !pixAqui ? (ult.token === token && ult.aviso ? `<p role="alert">${esc(ult.aviso)}</p>` : '<p>Estamos esperando a confirmação do pagamento. Esta página atualiza sozinha.</p>') : ''}
    ${p.situacao === 'expirado' ? '<p>O prazo para pagar terminou e a reserva foi liberada. Se você já pagou, fale com a loja.</p>' : ''}
    ${zap ? `<p><a class="b2" href="${zap}" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a></p>` : ''}<p><a class="b1" href="#inicio">Voltar à loja</a></p></div>
    <aside class="box"><h3>Resumo</h3>${p.itens.map((i) => `<div class="lin"><span>${i.qtd}× ${esc(i.nome)}</span><b>${R(i.preco * i.qtd)}</b></div>`).join('')}
-   ${p.desconto ? `<div class="lin"><span>Desconto no Pix</span><b>−${R(p.desconto)}</b></div>` : ''}<div class="lin"><span>Entrega</span><b>${p.entrega === 'entrega' ? (p.frete ? R(p.frete) : 'Grátis') : 'Retirada'}</b></div><div class="lin t"><span>Total</span><span>${R(p.total)}</span></div></aside></div></div></section>`;
+   ${p.desconto ? `<div class="lin"><span>Desconto no Pix</span><b>−${R(p.desconto)}</b></div>` : ''}<div class="lin"><span>Entrega</span><b>${['envio','entrega'].includes(p.entrega) ? (p.frete ? R(p.frete) : 'Grátis') : ['uber','99'].includes(p.entrega)?'Corrida por sua conta':'Retirada'}</b></div><div class="lin t"><span>Total</span><span>${R(p.total)}</span></div></aside></div></div></section>`;
 }
 function ajuda() {
   const L = D.loja;
@@ -279,14 +283,16 @@ document.addEventListener('click', async (e) => {
   if (t.id === 'mais' || t.id === 'menos') { qn = Math.max(1, qn + (t.id === 'mais' ? 1 : -1)); $('#qn').textContent = qn; }
   if (t.id === 'comprar') { add(d.id, qn); qn = 1; abrir(true); }
   if (d.passo) { st.passo = Number(d.passo); render(); scrollTo(0, 0); }
-  if (d.receber) { st.receber = d.receber; if (!st.bairro && D.bairros[0]) st.bairro = D.bairros[0].nome; render(); }
+  if (d.receber) { Object.assign(st.dados,Object.fromEntries(new FormData($('#p2')))); st.receber = d.receber; if (!st.bairro && D.bairros[0]) st.bairro = D.bairros[0].nome; render(); }
   if (d.pagar) { st.pagar = d.pagar; render(); }
   if (t.id === 'confirmar') confirmar(t);
   if ('copiar' in d) { try { await navigator.clipboard.writeText($('#pixcod').textContent); aviso('Código Pix copiado'); } catch { aviso('Selecione o código e copie'); } }
 });
 document.addEventListener('submit', async (e) => {
   const f = e.target; e.preventDefault();
-  if (f.id === 'p1') { Object.assign(st.dados, Object.fromEntries(new FormData(f))); if (String(st.dados.telefone).replace(/\D/g, '').length < 10) return aviso('Coloque o WhatsApp com DDD'); st.passo = 2; if (!D.loja.retirada) st.receber = 'entrega'; render(); scrollTo(0, 0); }
+  if (f.id === 'p1') { Object.assign(st.dados, Object.fromEntries(new FormData(f))); if (String(st.dados.telefone).replace(/\D/g, '').length < 10) return aviso('Coloque o WhatsApp com DDD'); st.passo = 2; if(!st.bairro && D.bairros.length) st.bairro=D.bairros[0].nome;
+    st.receber = D.loja.retirada?'retirada':D.loja.entrega&&D.bairros.length?'entrega':D.loja.corrida?'uber':D.loja.envio?'envio':'';
+    if(!st.receber){st.passo=1;return aviso('Consulte a loja sobre formas de entrega.')} render(); scrollTo(0, 0); }
   if (f.id === 'p2') { Object.assign(st.dados, Object.fromEntries(new FormData(f))); if (f.elements.bairro) st.bairro = f.elements.bairro.value; st.passo = 3; render(); scrollTo(0, 0); }
   if (f.id === 'avise') { try { await api('/avise', { variacao_id: Number(f.dataset.id), nome: f.elements.nome.value, telefone: f.elements.telefone.value }); f.outerHTML = '<p class="estq">Pronto! A loja avisa você no WhatsApp quando chegar.</p>'; } catch (er) { aviso(er.message); } }
   if (f.id === 'busca') { st.marcas.clear(); st.faixa=''; st.q = $('#q').value.trim(); st.cat = ''; if (location.hash === '#catalogo') render(); else location.hash = 'catalogo'; }
@@ -306,6 +312,7 @@ async function carregar() {
   D = await api('/loja'); PROD = D.produtos; BY = new Map(PROD.map((p) => [p.id, p]));
   VAR = new Map(PROD.flatMap((p) => p.variacoes.map((v) => [v.id, { p, v }])));
   if (!previa) { limparSacola(); salvar(); }
+  if (demo) Object.assign(D.loja,{envio:true,tarifa_envio:2400,corrida:true});
   if (demo && !previa) $('#aviso-loja').textContent = 'Demonstração  •  Compras simuladas  •  Use dados fictícios';
   const L = D.loja;
   $('#rod-end').textContent = [L.endereco, L.bairro, L.cidade].filter(Boolean).join(' · ') || 'Campo Grande · Rio de Janeiro';
