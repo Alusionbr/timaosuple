@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Prévia da loja e dos pontos de venda da Timão Suplementos.">
+ <title>Timão Suplementos | Vitrine do projeto</title>
+ <style>
+  :root{font:16px/1.55 system-ui,sans-serif;background:#10100f;color:#f7f7f4;color-scheme:dark;--yellow:#ffd239;--line:#3a3932}
+  *{box-sizing:border-box}body{margin:0}a{color:inherit}a:focus-visible,video:focus-visible{outline:3px solid var(--yellow);outline-offset:5px}
+  .wrap{width:min(1152px,calc(100% - 40px));margin:auto}header{background:#000;border-bottom:1px solid var(--line)}header .wrap{display:flex;min-height:66px;align-items:center;justify-content:space-between;gap:12px}header img{width:110px;height:auto;display:block}header span{font-size:.875rem;color:#d3d1c9}
+  .intro{padding:clamp(38px,7vw,88px) 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.intro p{color:#d3d1c9;max-width:380px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2.65rem,5.4vw,5.3rem);line-height:.96;letter-spacing:-.076em}h2{font-size:clamp(1.65rem,3vw,2.6rem);letter-spacing:-.055em;line-height:1.1}.cta{display:inline-block;background:var(--yellow);color:#151515;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:750;margin-top:5px}.cta:hover{background:#ffe27b}
+  figure{margin:0}video{width:100%;display:block;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:9px}figcaption{color:#d3d1c9;font-size:.89rem;margin-top:8px}
+  section{padding:34px 0;border-top:1px solid var(--line)}.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.concepts a{text-decoration:none}.concepts img{display:block;width:100%;aspect-ratio:3/2;border:1px solid var(--line);border-radius:7px;margin-bottom:9px}.concepts a:hover h3{text-decoration:underline}.concepts h3{font-size:1.03rem}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.steps div{border-top:2px solid var(--yellow);padding-top:10px}.steps p,footer{color:#d3d1c9}footer{border-top:1px solid var(--line);padding:19px 0;font-size:.9rem}
+  @media(max-width:720px){.intro{grid-template-columns:1fr}.concepts,.steps{grid-template-columns:1fr}.concepts{gap:15px}}
+ </style>
+</head>
+<body>
+ <header><div class="wrap"><img src="marca/timao-logo.svg" alt="Timão Suplementos" width="110" height="52"><span>Vitrine do projeto</span></div></header>
+ <main class="wrap">
+  <div class="intro">
+   <div><h1>A nova loja da Timão</h1><p>Veja a prévia do catálogo, as propostas de design e a experiência de compra no tablet.</p><a class="cta" href="loja/">Testar a loja</a></div>
+   <figure><video controls playsinline preload="metadata" src="marca/revelacao-do-capacete.mp4" aria-label="Animação de revelação do capacete"></video><figcaption>Estudo de animação da marca · 5 s</figcaption></figure>
+  </div>
+  <section aria-labelledby="direcoes"><h2 id="direcoes">Três direções visuais</h2>
+   <div class="concepts">
+    <a href="apresentacao/performance.png"><img src="apresentacao/performance.png" alt="" loading="lazy"><h3>Performance</h3></a>
+    <a href="apresentacao/vitrine-essencial.png"><img src="apresentacao/vitrine-essencial.png" alt="" loading="lazy"><h3>Vitrine Essencial</h3></a>
+    <a href="apresentacao/balcao-rapido.png"><img src="apresentacao/balcao-rapido.png" alt="" loading="lazy"><h3>Balcão Rápido</h3></a>
+   </div><a href="apresentacao/timao-apresentacao.pdf">Abrir apresentação em PDF</a>
+  </section>
+  <section aria-labelledby="tablet"><h2 id="tablet">Compra no tablet do ponto de venda</h2>
+   <div class="steps">
+    <div><h3>Escolher</h3><p>O tablet mostra os suplementos disponíveis naquele local.</p></div>
+    <div><h3>Pagar</h3><p>O cliente revisa o pedido e escolhe Pix ou cartão na maquininha.</p></div>
+    <div><h3>Retirar</h3><p>O atendente acompanha a confirmação, entrega os itens e registra a retirada.</p></div>
+   </div>
+  </section>
+ </main>
+ <footer><div class="wrap">Protótipos para avaliação. A loja de demonstração não recebe pedidos, e o fluxo do tablet ainda está em proposta.</div></footer>
+</body>
+</html>

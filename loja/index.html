@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Explore o catálogo da Timão Suplementos em Campo Grande, Rio de Janeiro.">
+ <title>Timão Suplementos | Loja de suplementos</title>
+ <link rel="stylesheet" href="estilo.css">
+ <script src="produtos.js" defer></script>
+ <script src="loja.js" defer></script>
+</head>
+<body>
+ <div class="top">CAMPO GRANDE · RIO DE JANEIRO</div>
+ <header><div class="wrap header-row">
+  <a class="brand" href="./index.html" aria-label="Timão Suplementos, início"><img src="../catalogo/logo.jpg" alt="Timão Suplementos" width="115" height="115"></a>
+  <form id="busca" role="search"><label class="sr" for="query">Buscar produtos</label><input id="query" type="search" placeholder="O que você está buscando?" autocomplete="off"><button aria-label="Buscar" type="submit"><span class="search-icon" aria-hidden="true"></span></button></form>
+  <button id="abrir-sacola" class="cart" type="button">Sacola <span id="quantidade">0</span></button>
+ </div></header>
+ <main>
+  <section class="hero wrap">
+   <div class="hero-text">
+    <p class="eyebrow">TIMÃO SUPLEMENTOS</p>
+    <h1>Seu treino.<br><em>Seus resultados.</em></h1>
+    <p>Creatinas, proteínas e pré-treinos para cada etapa da sua rotina.</p>
+    <a class="cta" href="#catalogo">Explorar catálogo</a>
+   </div>
+   <button class="hero-art" id="produto-hero" type="button" aria-label="Ver Creatina 100% Creapure Dux">
+    <span class="hero-type" aria-hidden="true">CREATINA</span>
+    <img src="../catalogo/fotos/24675254.jpg" alt="" width="500" height="500">
+    <span class="hero-name">CREAPURE® <span>DUX · 300 g</span></span>
+   </button>
+  </section>
+  <section class="wrap catalog" id="catalogo" aria-labelledby="titulo-catalogo">
+   <div class="section-heading"><h2 id="titulo-catalogo">Escolha seu suplemento</h2><span id="resultado" role="status"></span></div>
+   <div id="categorias" class="filters" aria-label="Categorias"></div>
+   <div id="produtos" class="grid"></div>
+   <button id="mais" class="secondary more" type="button" hidden>Ver mais produtos</button>
+  </section>
+ </main>
+ <footer><div class="wrap"><strong>Timão Suplementos</strong><span>Campo Grande, Rio de Janeiro</span></div></footer>
+ <dialog id="painel" aria-labelledby="painel-titulo"><div class="dialog-head"><h2 id="painel-titulo"></h2><button id="fechar" aria-label="Fechar" type="button">×</button></div><div id="painel-conteudo"></div></dialog>
+ <div id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
